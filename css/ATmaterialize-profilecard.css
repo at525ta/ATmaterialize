@@ -1,0 +1,61 @@
+/**profile card**/
+
+.profileCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.profileCard-header {
+  display: flex;
+  align-items: center;
+}
+
+.profileCard-header-img {
+  width: 25%;
+  padding: 1%;
+}
+
+.profileCard-header-img img {
+  width: 100%;
+  object-fit: cover;
+  vertical-align: top;
+}
+
+.profileCard-header-name {
+  width: 75%;
+  font-size: 2rem;
+  margin: 0;
+}
+
+.profileCard-header-name span {
+  display: block;
+  font-size: 2rem;
+  color: #fff;
+}
+
+.profileCard-body {
+  width: 100%;
+  border-top: 1px solid white;
+  align-items: center;
+  padding: 1rem;
+}
+
+.profileCard-body p {
+}
+
+.profileCard-footer {
+  width: 100%;
+  border-top: 1px solid white;
+  display: flex;
+  margin: auto 0 0 0;
+  justify-content: space-around;
+}
+
+.profileCard-footer a {
+  margin: 0.5rem 1rem;
+  text-decoration: none;
+}
+
+.profileCard-footer a:hover {
+  color: #f00;
+}
