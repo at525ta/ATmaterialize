@@ -1,0 +1,21 @@
+details.accordion {
+  margin: 0;
+  border: 1px solid #000;
+  border-top: 1px solid #fff;
+}
+
+.accordion-header {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+}
+
+.accordion-body {
+  padding-left: 2rem;
+  border-top: 1px solid #000;
+}
+
+.accordion-body p {
+  margin: 0;
+  border-left: 1px solid #000;
+  padding: 1rem;
+}
