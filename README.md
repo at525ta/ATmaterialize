@@ -1,85 +1,192 @@
-<p align="center">
-  <a href="http://materializecss.com/">
-    <img src="https://at525.0t0.jp/picture/AT_mono-w95.webp" width="150">
-  </a>
-</p>
+# ATMaterialize
 
-<h3 align="center">ATMaterializeCSS</h3>
+ATMaterialize is a customized, responsive front-end framework based on
+[Materialize CSS 1.0.0](http://materializecss.com). It combines the original
+Materialize components and JavaScript with AT-specific styles for grids, cards,
+articles, profile cards, colors, spacing, borders, and layout.
 
-<p align="center">
-  ATMaterialize customized as AT website, a CSS Framework based on material design.
-  <br>
-  <a href="http://materializecss.com/"><strong>-- Browse the docs --</strong></a>
-  <br>
-  <br>
-  <a href="https://travis-ci.com/Dogfalo/materialize">
-    <img src="https://travis-ci.com/Dogfalo/materialize.svg?branch=master" alt="Travis CI badge">
-  </a>
-  <a href="https://cdnjs.com/libraries/materialize">
-    <img src="https://img.shields.io/cdnjs/v/materialize.svg" alt="CDNJS version badge">
-  </a>
-  <a href="https://gitter.im/Dogfalo/materialize">
-    <img src="https://badges.gitter.im/Join%20Chat.svg" alt="Gitter badge">
-  </a>
-</p>
+The project is published at [at525.0t0.jp](https://at525.0t0.jp).
 
-## Table of Contents
-- [Table of Contents](#table-of-contents)
-- [Quickstart:](#quickstart)
-- [Documentation](#documentation)
-  - [Running documentation locally](#running-documentation-locally)
-  - [Documentation for previous releases](#documentation-for-previous-releases)
-- [Supported Browsers:](#supported-browsers)
-- [Changelog](#changelog)
-- [Testing](#testing)
-- [Contributing](#contributing)
-- [Copyright and license](#copyright-and-license)
+## Features
 
-## Quickstart:
-Read the [getting started guide](http://materializecss.com/getting-started.html) for more information on how to use materialize.
+- Responsive 12-column CSS grid
+- Materialize components and interactive JavaScript
+- Cards and profile cards
+- Article and code-block typography
+- Material color utilities
+- Margin, padding, border, and width utilities
+- Accordion, navbar, modal, dropdown, toast, sidenav, tabs, tooltip, and more
 
-- [Download the latest release](https://github.com/Dogfalo/materialize/releases/latest) of materialize directly from GitHub. ([Beta](https://github.com/Dogfalo/materialize/releases/))
-- Clone the repo: `git clone https://github.com/Dogfalo/materialize.git` (Beta: `git clone -b v1-dev https://github.com/Dogfalo/materialize.git`)
-- Include the files via [cdnjs](https://cdnjs.com/libraries/materialize). More [here](http://materializecss.com/getting-started.html). ([Beta](https://cdnjs.com/libraries/materialize/1.0.0-beta))
-- Install with [npm](https://www.npmjs.com): `npm install materialize-css` (Beta: `npm install materialize-css@next`)
-- Install with [Bower](https://bower.io): `bower install materialize` ([DEPRECATED](https://bower.io/blog/2017/how-to-migrate-away-from-bower/))
-- Install with [Atmosphere](https://atmospherejs.com): `meteor add materialize:materialize` (Beta: `meteor add materialize:materialize@=1.0.0-beta`)
+## Quick start
 
-## Documentation
-The documentation can be found at <http://materializecss.com>. To run the documentation locally on your machine, you need [Node.js](https://nodejs.org/en/) installed on your computer.
+Include both the stylesheet and JavaScript in a regular HTML document:
 
-### Running documentation locally
-Run these commands to set up the documentation:
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/ATmaterialize.css">
+    <title>ATMaterialize</title>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Hello, ATMaterialize</h1>
+    </main>
 
-```bash
-git clone https://github.com/Dogfalo/materialize
-cd materialize
-npm install
+    <script src="/js/ATmaterialize.js"></script>
+  </body>
+</html>
 ```
 
-Then run `grunt monitor` to compile the documentation. When it finishes, open a new browser window and navigate to `localhost:8000`. We use [BrowserSync](https://www.browsersync.io/) to display the documentation.
+You can also load the files from the project website:
 
-### Documentation for previous releases
-Previous releases and their documentation are available for [download](https://github.com/Dogfalo/materialize/releases).
+```html
+<link rel="stylesheet" href="https://at525.0t0.jp/css/ATmaterialize.css">
+<script src="https://at525.0t0.jp/js/ATmaterialize.js"></script>
+```
 
-## Supported Browsers:
-Materialize is compatible with:
+## Components
 
-- Chrome 35+
-- Firefox 31+
-- Safari 9+
-- Opera
-- Edge
-- IE 11+
+### Grid
+
+The grid uses 12 columns at each supported breakpoint:
+
+```html
+<div class="row">
+  <div class="col s12 m6 l4">One</div>
+  <div class="col s12 m6 l4">Two</div>
+  <div class="col s12 m6 l4">Three</div>
+</div>
+```
+
+### Card
+
+```html
+<div class="card">
+  <div class="card-content">
+    <span class="card-title">Card title</span>
+    <p>Card content.</p>
+  </div>
+  <div class="card-action">
+    <a href="#">Action</a>
+  </div>
+</div>
+```
+
+### Accordion
+
+```html
+<details class="accordion">
+  <summary class="accordion-header">Section title</summary>
+  <div class="accordion-body">
+    <p>Section content.</p>
+  </div>
+</details>
+```
+
+### Profile card
+
+```html
+<div class="profileCard">
+  <div class="profileCard-header">
+    <div class="profileCard-header-img">
+      <img src="profile.jpg" alt="Profile">
+    </div>
+    <h2 class="profileCard-header-name">
+      Profile name
+      <span>Subtitle</span>
+    </h2>
+  </div>
+  <div class="profileCard-body">
+    <p>Profile information.</p>
+  </div>
+</div>
+```
+
+### JavaScript components
+
+The JavaScript bundle exposes Materialize-compatible components through the
+global `M` object. Components can be initialized manually:
+
+```js
+M.Modal.init(document.querySelectorAll(".modal"));
+M.Dropdown.init(document.querySelectorAll(".dropdown-trigger"));
+M.Collapsible.init(document.querySelectorAll(".collapsible"));
+M.Sidenav.init(document.querySelectorAll(".sidenav"));
+M.Tabs.init(document.querySelectorAll(".tabs"));
+M.Tooltip.init(document.querySelectorAll(".tooltipped"));
+M.ScrollSpy.init(document.querySelectorAll(".scrollspy"));
+M.FormSelect.init(document.querySelectorAll("select"));
+```
+
+You can initialize components with supported `data-*` attributes automatically:
+
+```js
+M.AutoInit();
+```
+
+## Utility classes
+
+Common ATMaterialize utilities include:
+
+| Category | Examples |
+| --- | --- |
+| Spacing | `.margin-0`, `.margin-1rem`, `.margin-top-1rem`, `.padding-1rem` |
+| Borders | `.border-0`, `.border-black-1px`, `.border-white-1px` |
+| Size | `.width-100` |
+| Layout | `.container`, `.row`, `.col`, `.flex`, `.valign-wrapper` |
+| Text | `.left-align`, `.right-align`, `.center-align`, `.truncate` |
+| Elevation | `.z-depth-0` through `.z-depth-5` |
+| Articles | `article`, `.article` |
+
+Utility modules are available separately under [`css/`](css/) as well as
+through [`css/ATmaterialize.css`](css/ATmaterialize.css).
+
+## Local development
+
+Clone the repository and open an HTML file directly in a browser:
+
+```bash
+git clone https://github.com/at525ta/ATmaterialize.git
+cd ATmaterialize
+```
+
+There is currently no package manifest or build step. To preview changes while
+developing, serve the repository with any static server, for example:
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+## Project structure
+
+```text
+css/   Stylesheets and utility modules
+js/    ATMaterialize JavaScript bundle
+docs/  Documentation resources
+extras/  Optional third-party resources
+```
+
+## Browser support
+
+ATMaterialize is based on Materialize CSS 1.0.0. Use a modern browser for the
+responsive grid and interactive components. Features may vary in older
+browsers.
 
 ## Changelog
-For changelogs, check out [the Releases section of materialize](https://github.com/Dogfalo/materialize/releases) or the [CHANGELOG.md](CHANGELOG.md).
 
-## Testing
-We use Jasmine as our testing framework and we're trying to write a robust test suite for our components. If you want to help, [here's a starting guide on how to write tests in Jasmine](CONTRIBUTING.md#jasmine-testing-guide).
+See [CHANGELOG.md](CHANGELOG.md) for project changes.
 
-## Contributing
-Check out the [CONTRIBUTING document](CONTRIBUTING.md) in the root of the repository to learn how you can contribute. You can also browse the [help-wanted](https://github.com/Dogfalo/materialize/labels/help-wanted) tag in our issue tracker to find things to do.
+## Credits
 
-## Copyright and license
-Code Copyright 2018 Materialize. Code released under the MIT license.
+ATMaterialize is built from and includes customized code from
+[Materialize CSS](https://github.com/Dogfalo/materialize).
+
+## License
+
+ATMaterialize and Materialize-derived code are distributed under the MIT
+License. See [LICENSE](LICENSE) for details.
